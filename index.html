@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>✨ What's Your Aesthetic? ✨</title>
+<meta name="description" content="Because your Pinterest board says more than your personality." />
+<meta name="theme-color" content="#ffd9e8" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══════════ BACKGROUND ═══════════ -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="blob b1" data-depth="26"></div>
+  <div class="blob b2" data-depth="-18"></div>
+  <div class="blob b3" data-depth="34"></div>
+  <div class="blob b4" data-depth="-28"></div>
+  <div class="blob b5" data-depth="16"></div>
+  <div class="grain"></div>
+</div>
+<div id="floaties" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ═══════════ CUSTOM CURSOR ═══════════ -->
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- ═══════════ LOADING ═══════════ -->
+<section class="screen active" id="screen-load">
+  <div class="loader-wrap">
+    <div class="loader-orb">
+      <div class="orb-ring r1"></div>
+      <div class="orb-ring r2"></div>
+      <div class="orb-ring r3"></div>
+      <div class="orb-core">🎀</div>
+      <span class="orb-spark s1">✨</span>
+      <span class="orb-spark s2">💗</span>
+      <span class="orb-spark s3">🦋</span>
+      <span class="orb-spark s4">🌙</span>
+    </div>
+    <h2 class="loader-text" id="loaderText">Reading your Pinterest board...</h2>
+    <div class="loader-bar"><i id="loaderFill"></i></div>
+    <p class="loader-tiny">this is 100% scientific, trust</p>
+  </div>
+</section>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<section class="screen" id="screen-intro">
+  <div class="intro">
+    <div class="intro-badge glass">✨ 9 questions · 60 seconds · dangerously accurate</div>
+    <h1 class="title" id="mainTitle">
+      <span class="title-spark">✨</span>
+      <span class="title-text">What's Your Aesthetic?</span>
+      <span class="title-spark">✨</span>
+    </h1>
+    <p class="subtitle">"Because your Pinterest board says more than your personality."</p>
+
+    <div class="intro-chips">
+      <span class="chip">🎀 Coquette</span>
+      <span class="chip">☁️ Clean Girl</span>
+      <span class="chip">🖤 Dark Academia</span>
+      <span class="chip">🌷 Cottagecore</span>
+      <span class="chip">✨ Y2K</span>
+      <span class="chip">🩷 Barbiecore</span>
+      <span class="chip">🌙 Soft Girl</span>
+      <span class="chip">🧸 Indie</span>
+    </div>
+
+    <button class="btn btn-primary btn-xl" id="startBtn">Start the quiz 💖</button>
+    <p class="hint">psst… try typing <b>slay</b> anywhere 💅</p>
+  </div>
+</section>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<section class="screen" id="screen-quiz">
+  <div class="quiz glass tilt">
+    <div class="quiz-top">
+      <button class="btn-ghost" id="backBtn" aria-label="Previous question">← back</button>
+      <span class="q-counter" id="qCounter">Question 1 of 9</span>
+      <span class="q-emoji-mini" id="qEmojiMini">🌈</span>
+    </div>
+    <div class="progress"><i id="progressFill"></i><span class="progress-heart" id="progressHeart">💗</span></div>
+
+    <div class="q-body" id="qBody">
+      <div class="q-emoji" id="qEmoji">🌈</div>
+      <h2 class="q-title" id="qTitle">Favorite color?</h2>
+      <p class="q-sub" id="qSub">be honest, it's already all over your room</p>
+      <div class="options" id="options"></div>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ═══════════ CALCULATING ═══════════ -->
+<section class="screen" id="screen-calc">
+  <div class="calc-wrap">
+    <div class="calc-orb">
+      <span>🔮</span>
+      <div class="calc-ring"></div>
+      <div class="calc-ring d2"></div>
+    </div>
+    <h2 class="calc-text" id="calcText">Consulting the aesthetic gods…</h2>
+    <div class="calc-bars"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- ═══════════ RESULT ═══════════ -->
+<section class="screen" id="screen-result">
+  <div class="result">
+
+    <!-- HERO -->
+    <div class="res-hero glass tilt" id="resHero">
+      <div class="res-glow"></div>
+      <p class="res-kicker">your aesthetic is…</p>
+      <div class="res-icon" id="resIcon">🎀</div>
+      <h1 class="res-name" id="resName">COQUETTE</h1>
+      <p class="res-tagline" id="resTagline">You romanticize everything.</p>
+      <p class="res-desc" id="resDesc"></p>
+      <div class="res-swatches" id="resSwatches"></div>
+      <div class="res-match" id="resMatch"></div>
+    </div>
+
+    <!-- AURA -->
+    <div class="aura glass tilt">
+      <p class="section-kicker">✨ Aura Score</p>
+      <div class="aura-num" id="auraNum">+0</div>
+      <p class="aura-label" id="auraLabel">calculating…</p>
+      <div class="aura-bar"><i id="auraBar"></i></div>
+    </div>
+
+    <!-- PERSONALITY -->
+    <div class="card glass tilt">
+      <p class="section-kicker">✨ Personality Summary</p>
+      <div class="pers-grid" id="persGrid"></div>
+      <blockquote class="pers-quote" id="persQuote"></blockquote>
+    </div>
+
+    <!-- MOOD BOARD -->
+    <div class="card glass">
+      <p class="section-kicker">📌 Your Mood Board</p>
+      <p class="section-sub">saved to a board called “her” at 2am</p>
+      <div class="board" id="board"></div>
+    </div>
+
+    <!-- PLAYLIST + ROOM -->
+    <div class="two-col">
+      <div class="card glass tilt">
+        <p class="section-kicker">🎧 Your Playlist</p>
+        <div class="playlist" id="playlist"></div>
+        <div class="pl-foot"><span id="plName">on repeat</span><span class="pl-live">now playing ♫</span></div>
+      </div>
+
+      <div class="card glass tilt">
+        <p class="section-kicker">🛏 Your Dream Room</p>
+        <div class="room" id="room">
+          <div class="r-wall"></div>
+          <div class="r-window"><i></i><i></i><div class="r-curtain l"></div><div class="r-curtain r"></div></div>
+          <div class="r-lights" id="rLights"></div>
+          <div class="r-poster p1" id="rPoster1">🌸</div>
+          <div class="r-poster p2" id="rPoster2">🕊</div>
+          <div class="r-shelf"><span class="bk b-1"></span><span class="bk b-2"></span><span class="bk b-3"></span><span class="bk b-4"></span><span class="r-trinket" id="rTrinket">🕯</span></div>
+          <div class="r-floor"></div>
+          <div class="r-rug"></div>
+          <div class="r-bed">
+            <div class="r-head"></div>
+            <div class="r-mattress"></div>
+            <div class="r-blanket"></div>
+            <div class="r-pillow p-a"></div>
+            <div class="r-pillow p-b"></div>
+            <span class="r-plush" id="rPlush">🧸</span>
+          </div>
+          <div class="r-desk">
+            <div class="r-desktop"></div>
+            <div class="r-leg l1"></div><div class="r-leg l2"></div>
+            <span class="r-item i1" id="rDesk1">💻</span>
+            <span class="r-item i2" id="rDesk2">🕯</span>
+            <div class="r-lamp"><div class="r-lamp-head"></div><div class="r-lamp-glow"></div><div class="r-lamp-pole"></div></div>
+          </div>
+          <span class="r-plant" id="rPlant">🪴</span>
+          <div class="r-mirror"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="btn btn-primary" id="downloadBtn">📥 Download my card</button>
+      <button class="btn btn-glass" id="shareBtn">📲 Share to story</button>
+      <button class="btn btn-glass" id="retakeBtn">🔁 Retake quiz</button>
+    </div>
+
+    <p class="disclaimer">*results are legally binding on Pinterest only</p>
+  </div>
+</section>
+
+<!-- ═══════════ STORY MODAL ═══════════ -->
+<div class="modal" id="storyModal" aria-hidden="true">
+  <div class="modal-inner">
+    <button class="modal-x" id="storyClose" aria-label="Close">✕</button>
+    <div class="phone">
+      <div class="phone-screen" id="storyScreen">
+        <div class="st-bars"><i class="on"></i><i></i><i></i></div>
+        <div class="st-top">
+          <div class="st-avatar">🎀</div>
+          <div class="st-who"><b>your.aesthetic</b><span>now</span></div>
+          <span class="st-more">⋯</span>
+        </div>
+        <div class="st-body">
+          <p class="st-kicker">i took a quiz and it read me for filth</p>
+          <div class="st-icon" id="stIcon">🎀</div>
+          <h3 class="st-name" id="stName">COQUETTE</h3>
+          <div class="st-aura" id="stAura">✨ Aura +8,943</div>
+          <div class="st-quote" id="stQuote"></div>
+          <div class="st-tracks" id="stTracks"></div>
+          <div class="st-tag">whatsyouraesthetic.app</div>
+        </div>
+        <div class="st-reply"><span>Send message</span><i>♡</i><i>✈</i></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="copyCaption">📋 Copy caption</button>
+      <button class="btn btn-glass" id="storyDownload">📥 Save as PNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DELULU POPUP ═══════════ -->
+<div class="modal small" id="deluluModal" aria-hidden="true">
+  <div class="delulu glass">
+    <div class="delulu-emoji">💅</div>
+    <h2>Delulu is the solulu 💅</h2>
+    <p>manifesting works, the girls that get it, get it.</p>
+    <button class="btn btn-primary" id="deluluClose">okay bestie ✨</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<footer class="footer">
+  <p class="made">Made with 🎀 by <b>Mihika</b></p>
+  <p class="warn">Warning: Results may encourage unnecessary Pinterest scrolling.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
